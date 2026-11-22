@@ -1,0 +1,41 @@
+
+# IMDS – Git ignore rules
+
+# STM32CubeIDE workspace (local IDE settings)
+/workspace/
+
+# STM32 build output
+**/Debug/
+**/Release/
+
+# Generated binary and object files
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.su
+
+# IDE-local settings
+**/.settings/
+**/.metadata/
+*.launch
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary files
+*.tmp
+*.bak
+*~
