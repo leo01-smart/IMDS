@@ -90,10 +90,30 @@ int main(void)
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
 
-  /* USER CODE END 2 */
+  // GPIOA-Peripherietakt aktivieren
+	RCC->AHB2ENR |= (1U << 0);
+	(void)RCC->AHB2ENR;
 
+	//PA5 als Push-Pull konfigurieren
+	GPIOA->OTYPER &= ~(1U << 5);
+
+	//	Low Speed konfigurieren
+	GPIOA->OSPEEDR &= ~(3U << 10);
+
+	// No Pull
+	GPIOA->PUPDR &= ~(3U << 10);
+
+	// Initialen Ausgangspegel von PA5 auf LOW setzen
+	GPIOA->ODR &= ~(1U << 5);
+
+	//MODE5-Bitfeld löschen
+	GPIOA->MODER &= ~ (3U << 10);
+
+	// PA5 als digitalen Ausgang konfigurieren
+	GPIOA->MODER |= (1U << 10);
+	/* USER CODE END 2 */
   /* Initialize led */
-  BSP_LED_Init(LED_GREEN);
+ // BSP_LED_Init(LED_GREEN);
 
   /* Initialize USER push-button, will be used to trigger an interrupt each time it's pressed.*/
   BSP_PB_Init(BUTTON_USER, BUTTON_MODE_EXTI);
@@ -113,13 +133,10 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-
-    /*Verändert die Ausgangzustand eine GPIO_Pins */
-
-	  HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
-
-	 /* Wartet eine angegebene Anzahl von Millisekunden */
-	  HAL_Delay(500);
+    //  Ausgangszustand von PA5 invertieren
+	GPIOA->ODR ^= (1U << 5);
+	/* Wartet eine angegebene Anzahl von Millisekunden */
+	HAL_Delay(500);
 
 
   }
