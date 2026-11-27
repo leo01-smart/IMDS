@@ -38,4 +38,7 @@ Desktop.ini
 # Temporary files
 *.tmp
 *.bak
-*~
+*~ 
+
+# STMicroelectronics reference documentation
+/documentation/hardware/**/*.pdf
