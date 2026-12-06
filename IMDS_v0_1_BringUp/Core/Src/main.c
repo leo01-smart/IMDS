@@ -133,8 +133,6 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    //  Ausgangszustand von PA5 invertieren
-
 	  // PA5 setzen (HIGH)
 	  GPIOA->BSRR = (1U << 5);
 	  HAL_Delay(500);
