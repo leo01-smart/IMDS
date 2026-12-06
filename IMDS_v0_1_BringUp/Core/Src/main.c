@@ -104,7 +104,7 @@ int main(void)
 	GPIOA->PUPDR &= ~(3U << 10);
 
 	// Initialen Ausgangspegel von PA5 auf LOW setzen
-	GPIOA->ODR &= ~(1U << 5);
+	GPIOA->BSRR = (1U << 21);
 
 	//MODE5-Bitfeld löschen
 	GPIOA->MODER &= ~ (3U << 10);
@@ -134,11 +134,13 @@ int main(void)
   while (1)
   {
     //  Ausgangszustand von PA5 invertieren
-	GPIOA->ODR ^= (1U << 5);
-	/* Wartet eine angegebene Anzahl von Millisekunden */
-	HAL_Delay(500);
 
-
+	  // PA5 setzen (HIGH)
+	  GPIOA->BSRR = (1U << 5);
+	  HAL_Delay(500);
+	  // PA5 zurücksetzen (LOW)
+	  GPIOA->BSRR = (1U << 21);
+	  HAL_Delay(500);
   }
   /* USER CODE END 3 */
 }
